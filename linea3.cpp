@@ -3,7 +3,7 @@
 #include <chrono>
 
 
-// Cada "Paquete" pesará aproximadamente 1 Megabyte (MB).
+// Cada "Paquete" pesara aproximadamente 1 Megabyte (MB).
 struct PaqueteOlvidado {
     char contenido[1024 * 1024]; // 1 MB de datos basura
 };
@@ -18,16 +18,16 @@ int main() {
 
     //Bucle prolongado (infinito) 
     while (true) {
-        //Reservar memoria dinámica SIN liberarla (El origen de la fuga)
+        //Reservar memoria dinamica SIN liberarla (El origen de la fuga)
         PaqueteOlvidado* nuevoPaquete = new PaqueteOlvidado();
 
-        //Llenamos el paquete con algún dato para asegurar que el SO asigne la memoria real
+        //Llenamos el paquete con algun dato para asegurar que el SO asigne la memoria real
         nuevoPaquete->contenido[0] = 'X';
 
-        //Medir consumo (Llevamos un registro lógico de cuánto hemos pedido)
+        //Medir consumo (Llevamos un registro logico de cuanto hemos pedido)
         memoriaAcumuladaMB++;
 
-        //Imprimir cómo se va modificando el sistema (Indicadores)
+        //Imprimir como se va modificando el sistema (Indicadores)
         std::cout << "[Dia " << dia << "] "
             << "Paquete guardado en la direccion del Heap: " << nuevoPaquete
             << " | RAM Acumulada aprox: " << memoriaAcumuladaMB << " MB" << std::endl;
@@ -35,10 +35,10 @@ int main() {
         dia++;
 
 
-        //Pequeña pausa para ver la degradación y el aumento del Heap lentamente.
+        //Pequena pausa para ver la degradacion y el aumento del Heap lentamente.
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
-        //sin implementar una condicion diferente, el consumo de memoria se irá incrementando 
+        //sin implementar una condicion diferente, el consumo de memoria se ira incrementando 
         //esos megabytes se quedan ocupados indefinidamente.
     }
 
