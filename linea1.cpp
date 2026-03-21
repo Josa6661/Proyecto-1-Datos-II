@@ -3,7 +3,7 @@
 using namespace std;
 
 void analizarMemoriaCircuito() {
-    cout << "--- Midiendo el Stack con componentes basicos ---\n";
+    cout << "--- Medicion de el Stack con componentes basicos ---\n";
     
     // REQUERIMIENTO 1 y 3 Creamos variables locales simples y mostramos su direccion
     int voltajeBase = 5;
@@ -19,16 +19,16 @@ void analizarMemoriaCircuito() {
     
     // INDICADORES Diferencia entre direcciones consecutivas y orden de crecimiento del Stack
     if (dirR < dirV) {
-        cout << "  El Stack bajó. Distancia exacta de " << (dirV - dirR) << " bytes\n";
+        cout << "  El Stack bajo. Distancia exacta de " << (dirV - dirR) << " bytes\n";
     } else {
-        cout << "  El Stack subió. Distancia exacta de " << (dirR - dirV) << " bytes\n";
+        cout << "  El Stack subio. Distancia exacta de " << (dirR - dirV) << " bytes\n";
     }
     
     cout << "Corriente guardada en " << &corrienteInicial << "\n";
     if (dirC < dirR) {
-        cout << "  El Stack bajó. Distancia exacta de " << (dirR - dirC) << " bytes\n";
+        cout << "  El Stack bajo. Distancia exacta de " << (dirR - dirC) << " bytes\n";
     } else {
-        cout << "  El Stack subió. Distancia exacta de " << (dirC - dirR) << " bytes\n";
+        cout << "  El Stack subio. Distancia exacta de " << (dirC - dirR) << " bytes\n";
     }
 
     cout << "\n--- Midiendo el Heap con lotes gigantes de capacitores ---\n";
@@ -46,14 +46,14 @@ void analizarMemoriaCircuito() {
         historialLotes[i] = new int[cantidadLote];
         long long dirActual = (long long)historialLotes[i];
         
-        cout << "Lote " << (i+1) << " pidiendo " << cantidadLote << " unidades. Cayó en " << historialLotes[i] << "\n";
+        cout << "Lote " << (i+1) << " pidiendo " << cantidadLote << " unidades. Cayo en " << historialLotes[i] << "\n";
         
         // INDICADORES Orden de crecimiento y diferencias abismales en el Heap
         if (i > 0) {
             if (dirActual > dirAnterior) {
-                cout << "  El Heap subió. Salto de " << (dirActual - dirAnterior) << " bytes\n";
+                cout << "  El Heap subio. Salto de " << (dirActual - dirAnterior) << " bytes\n";
             } else {
-                cout << "  El Heap bajó. Salto de " << (dirAnterior - dirActual) << " bytes\n";
+                cout << "  El Heap bajo. Salto de " << (dirAnterior - dirActual) << " bytes\n";
             }
         }
         
@@ -63,11 +63,11 @@ void analizarMemoriaCircuito() {
         cantidadLote = cantidadLote * 4; 
     }
     
-    cout << "\n--- Recogiendo los componentes de la mesa ---\n";
+    cout << "\n--- Liberando memoria ---\n";
     for (int i = 0; i < 4; i++) {
         delete[] historialLotes[i];
     }
-    cout << "Memoria dinamica liberada correctamente.\n";
+    cout << "Memoria dinamica liberada\n";
 }
 
 int main() {
