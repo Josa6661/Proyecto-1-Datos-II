@@ -2,25 +2,29 @@
 
 using namespace std;
 
-// Funcion recursiva sin condicion de parada 
-void apilarPlato(int numeroDePlato) {
+// Función recursiva sin condición de parada para simular una maratón de estudio
+void resolverEjercicio(long long numeroEjercicio) {
     
-    // Aumentamos el tamano con un arreglo gigante para saturar la memoria mas rapido
-    long long platoPesado[10000];
+    // Aumentamos el tamaño de las variables locales con un arreglo grande
+    long long memoriaMental[10000];
     
-    // Usamos el arreglo para que el sistema de verdad asigne el espacio
-    platoPesado[0] = numeroDePlato;
+    // Guardamos el dato para que la compu de verdad reserve el espacio
+    memoriaMental[0] = numeroEjercicio;
 
-    // Medimos la profundidad maxima imprimiendo el contador
-    cout << "Apilando plato sucio numero " << numeroDePlato << "\n";
+    // Calculamos el indicador de uso de memoria multiplicando el tamaño
+    long long memoriaUsada = numeroEjercicio * 10000 * 8;
+    
+    // Medimos la profundidad máxima imprimiendo el número de llamada
+    cout << "Resolviendo ejercicio " << numeroEjercicio << " | Memoria aprox usada " << memoriaUsada << " bytes\n";
 
-    // Provocamos el experimento llamando a la funcion otra vez sin parar
-    apilarPlato(numeroDePlato + 1);
+    // Provocamos la saturación llamando a la función infinitamente
+    resolverEjercicio(numeroEjercicio + 1);
 }
 
 int main() {
+    cout << "Iniciando maraton de Ecuaciones Diferenciales...\n";
     
-    apilarPlato(1);
+    resolverEjercicio(1);
     
     return 0;
 }
