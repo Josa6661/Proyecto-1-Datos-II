@@ -5,7 +5,7 @@ using namespace std;
 void analizarMemoriaCircuito() {
     cout << "--- Medicion de el Stack con componentes basicos ---\n";
     
-    // REQUERIMIENTO 1 y 3 Creamos variables locales simples y mostramos su direccion
+    // requerimientos 1 y 3 creamos variables locales simples y mostramos su direccion
     int voltajeBase = 5;
     int resistenciaFija = 220;
     int corrienteInicial = 10;
@@ -17,7 +17,7 @@ void analizarMemoriaCircuito() {
     cout << "Voltaje guardado en " << &voltajeBase << "\n";
     cout << "Resistencia guardada en " << &resistenciaFija << "\n";
     
-    // INDICADORES Diferencia entre direcciones consecutivas y orden de crecimiento del Stack
+    // indicadores diferencia entre direcciones consecutivas y orden de crecimiento del Stack
     if (dirR < dirV) {
         cout << "  El Stack bajo. Distancia exacta de " << (dirV - dirR) << " bytes\n";
     } else {
@@ -36,19 +36,19 @@ void analizarMemoriaCircuito() {
     int cantidadLote = 15;
     long long dirAnterior = 0;
     
-    // Guardamos los punteros temporalmente para evitar fugas de memoria al final
+    // guardamos los punteros temporalmente para evitar fugas de memoria al final
     int* historialLotes[4]; 
     
-    // REQUERIMIENTO 4 Incrementamos el tamano en un bucle para forzar el uso intensivo
+    // requerimiento 4 incrementamos el tamano en un bucle para forzar el uso 
     for (int i = 0; i < 4; i++) {
         
-        // REQUERIMIENTO 2 Reservamos memoria dinamica progresiva usando new
+        // requerimiento 2 reservamos memoria dinamica progresiva usando new
         historialLotes[i] = new int[cantidadLote];
         long long dirActual = (long long)historialLotes[i];
         
         cout << "Lote " << (i+1) << " pidiendo " << cantidadLote << " unidades. Cayo en " << historialLotes[i] << "\n";
         
-        // INDICADORES Orden de crecimiento y diferencias abismales en el Heap
+        // indicadores orden de crecimiento y diferencias abismales en el Heap
         if (i > 0) {
             if (dirActual > dirAnterior) {
                 cout << "  El Heap subio. Salto de " << (dirActual - dirAnterior) << " bytes\n";
@@ -59,7 +59,7 @@ void analizarMemoriaCircuito() {
         
         dirAnterior = dirActual;
         
-        // Multiplicamos agresivamente para generar un uso más intensivo
+        // multiplicamos para generar un uso más intensivo
         cantidadLote = cantidadLote * 4; 
     }
     

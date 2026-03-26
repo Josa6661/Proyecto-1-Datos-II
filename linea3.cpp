@@ -18,7 +18,7 @@ int main() {
 
     //Bucle prolongado (infinito) 
     while (true) {
-        //Reservar memoria dinamica SIN liberarla (El origen de la fuga)
+        //Reservar memoria dinamica sin liberarla para simular el olvido de los paquetes
         PaqueteOlvidado* nuevoPaquete = new PaqueteOlvidado();
 
         //Llenamos el paquete con algun dato para asegurar que el SO asigne la memoria real
@@ -27,7 +27,7 @@ int main() {
         //Medir consumo (Llevamos un registro logico de cuanto hemos pedido)
         memoriaAcumuladaMB++;
 
-        //Imprimir como se va modificando el sistema (Indicadores)
+        //Imprimir como se va modificando el sistema y el consumo de RAM
         std::cout << "[Dia " << dia << "] "
             << "Paquete guardado en la direccion del Heap: " << nuevoPaquete
             << " | RAM Acumulada aprox: " << memoriaAcumuladaMB << " MB" << std::endl;
@@ -38,8 +38,6 @@ int main() {
         //Pequena pausa para ver la degradacion y el aumento del Heap lentamente.
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
-        //sin implementar una condicion diferente, el consumo de memoria se ira incrementando 
-        //esos megabytes se quedan ocupados indefinidamente.
     }
 
     return 0;

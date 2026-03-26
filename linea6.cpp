@@ -15,7 +15,7 @@ int main() {
     std::default_random_engine generador;
     std::uniform_int_distribution<int> tipoVehiculo(1, 3);
 
-    //Ejecutar durante un tiempo largo (simulado con miles de iteraciones)
+    //Ejecutar durante un tiempo largo 
     for (int i = 0; i < 50000; ++i) {
         
         // Decidir qué entra
